@@ -35,7 +35,11 @@ public static class InterfaceEventParser
     private static readonly string FormatCommentForToolTipName = "FormatCommentForToolTip";
     private static readonly string AppendUTF8LiteralStringName = "AppendUTF8LiteralString";
 
+#if UE_5_9_OR_LATER
+    private static readonly MethodInfo? FormatCommentMethod = typeof(UhtTokenReaderFormattedCommentsExtensions).GetMethod(FormatCommentForToolTipName, BindingFlags.Static | BindingFlags.NonPublic);
+#else
     private static readonly MethodInfo? FormatCommentMethod = typeof(UhtParsingScope).GetMethod(FormatCommentForToolTipName, BindingFlags.Static | BindingFlags.NonPublic);
+#endif
     private static readonly MethodInfo? AppendUTF8LiteralStringMethod = typeof(StringBuilderCache).Assembly
         .GetType("EpicGames.UHT.Utils.UhtStringBuilderExtensions")
         ?.GetMethod(AppendUTF8LiteralStringName, BindingFlags.Static | BindingFlags.Public, [typeof(StringBuilder), typeof(StringView)]);
